@@ -1,0 +1,8 @@
+cloudflared.exe
+.env
+*.log
+
+# Local lecture slides and Slide 7 MCP demo files (not part of L09 class exercise)
+L09-Servers-Tunnels-Fullstack_slides.html
+server.py
+config.yml
