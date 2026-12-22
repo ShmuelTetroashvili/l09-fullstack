@@ -6,15 +6,16 @@
   <title>הסוכן שלי</title>
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #f6f8fc;
       --card: #ffffff;
       --ink: #0f172a;
       --muted: #475569;
       --accent: #2563eb;
       --accent-soft: #eff6ff;
+      --warm: #f97316;
+      --warm-soft: #fff7ed;
       --border: #e2e8f0;
-      --green: #059669;
-      --green-soft: #ecfdf5;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
     }
 
     * {
@@ -25,70 +26,84 @@
 
     body {
       font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 55%, #f0fdf4 100%);
+      background: linear-gradient(160deg, #eff6ff 0%, var(--bg) 55%, #fff7ed 100%);
       color: var(--ink);
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
       line-height: 1.65;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
     }
 
     .card {
       background: var(--card);
-      max-width: 720px;
-      width: 100%;
-      border-radius: 20px;
       border: 1px solid var(--border);
-      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
       overflow: hidden;
     }
 
-    .header {
-      background: linear-gradient(120deg, #1e3a8a, #2563eb);
+    .hero {
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 60%, #3b82f6 100%);
       color: #ffffff;
-      padding: 32px 32px 28px;
+      padding: 36px 28px 32px;
     }
 
     .badge {
       display: inline-block;
       background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 4px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
       border-radius: 999px;
-      font-size: 0.85rem;
-      margin-bottom: 12px;
+      padding: 4px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 14px;
     }
 
-    .header h1 {
-      font-size: 2rem;
+    h1 {
+      font-size: 2.1rem;
       font-weight: 800;
-      margin-bottom: 8px;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
     }
 
     .meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       margin-top: 14px;
     }
 
-    .meta-pill {
+    .pill {
       background: rgba(15, 23, 42, 0.22);
-      padding: 6px 14px;
       border-radius: 10px;
-      font-size: 0.95rem;
+      padding: 8px 14px;
+      font-size: 0.96rem;
+    }
+
+    .pill strong {
+      color: #fde68a;
+      margin-left: 4px;
     }
 
     .content {
-      padding: 28px 32px 32px;
+      padding: 28px;
       display: grid;
       gap: 24px;
     }
 
+    .section {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+
     .section h2 {
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       color: #1e3a8a;
       margin-bottom: 10px;
       display: flex;
@@ -96,123 +111,264 @@
       gap: 8px;
     }
 
-    .mission {
-      background: var(--accent-soft);
-      border-right: 4px solid var(--accent);
-      padding: 16px 18px;
-      border-radius: 12px;
-      color: var(--ink);
+    .section p {
+      color: var(--muted);
       font-size: 1.02rem;
     }
 
     .tools {
-      list-style: none;
       display: grid;
       gap: 12px;
+      margin-top: 12px;
     }
 
     .tool {
-      background: #f8fafc;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .tool:nth-child(2) {
+      border-right-color: var(--warm);
+    }
+
+    .tool:nth-child(3) {
+      border-right-color: #10b981;
+    }
+
+    .tool-title {
+      font-weight: 700;
+      font-size: 1.04rem;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .tool-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .menu-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .dish-row {
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px 16px;
       display: flex;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .tool-num {
-      flex-shrink: 0;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: var(--green-soft);
-      color: var(--green);
-      border: 1px solid #a7f3d0;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.95rem;
-    }
-
-    .tool strong {
-      display: block;
-      color: var(--ink);
-      margin-bottom: 2px;
-    }
-
-    .tool p {
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .footer {
-      border-top: 1px solid var(--border);
-      padding: 16px 32px;
-      background: #f8fafc;
-      color: var(--muted);
-      font-size: 0.88rem;
-      display: flex;
-      justify-content: space-between;
       flex-wrap: wrap;
-      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dish-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--ink);
+    }
+
+    .dish-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ask-btn {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .ask-btn:hover {
+      background: #1d4ed8;
+    }
+
+    .ask-btn:active {
+      transform: scale(0.98);
+    }
+
+    .ask-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .chef-answer {
+      font-size: 0.94rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      min-height: 20px;
+      display: none;
+    }
+
+    .chef-answer.visible {
+      display: inline-block;
+    }
+
+    .chef-answer.has-nuts {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
+
+    .chef-answer.no-nuts {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+
+    .chef-answer.loading {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 0.88rem;
+      padding: 0 28px 22px;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 26px 20px;
+      }
+      h1 {
+        font-size: 1.7rem;
+      }
+      .content {
+        padding: 18px;
+      }
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <header class="header">
-      <div class="badge">כרטיס הסוכן · L09</div>
-      <h1>הסוכן שלי</h1>
-      <div class="meta">
-        <div class="meta-pill"><strong>כינוי:</strong> שמואל (Shmuel)</div>
-        <div class="meta-pill"><strong>תחום לימוד:</strong> מערכות מידע וניהול ידע</div>
-      </div>
-    </header>
-
-    <div class="content">
-      <section class="section">
-        <h2>מה סוכן ה-AI העתידי שלי יעשה עבור התחום שלי?</h2>
-        <div class="mission">
-          הסוכן שלי יסייע בארגון מידע אקדמי ומקצועי, סיכום מאמרים ומסמכים ארוכים,
-          איתור מהיר של נתונים מתוך חומרי הלימוד, ובניית תשובות מבוססות מקורות
-          שחוסכות זמן מחקר ומונעות טעויות.
+  <main class="container">
+    <article class="card">
+      <header class="hero">
+        <span class="badge">כרטיס סוכן AI · שיעור L09</span>
+        <h1>הסוכן שלי</h1>
+        <div class="meta">
+          <div class="pill"><strong>כינוי:</strong> שמואל (Shmuel)</div>
+          <div class="pill"><strong>תחום לימודים:</strong> תקשורת שיווקית</div>
         </div>
-      </section>
+      </header>
 
-      <section class="section">
-        <h2>3 כלים שהסוכן יצטרך</h2>
-        <ul class="tools">
-          <li class="tool">
-            <span class="tool-num">1</span>
-            <div>
-              <strong>כלי חיפוש וסיכום מסמכים</strong>
-              <p>סריקה של קובצי PDF, מצגות וסיכומי שיעור ושליפת קטעים רלוונטיים לפי שאלה.</p>
-            </div>
-          </li>
-          <li class="tool">
-            <span class="tool-num">2</span>
-            <div>
-              <strong>כלי ניהול משימות ולוחות זמנים</strong>
-              <p>קריאה ועדכון של תאריכי הגשה, תזכורות ותעדוף מטלות לימודיות.</p>
-            </div>
-          </li>
-          <li class="tool">
-            <span class="tool-num">3</span>
-            <div>
-              <strong>כלי שאילתה מול מאגר ידע (API / JSON)</strong>
-              <p>חיבור מאובטח לשירותים חיצוניים לקבלת נתונים עדכניים בזמן אמת בפורמט מובנה.</p>
-            </div>
-          </li>
-        </ul>
-      </section>
-    </div>
+      <div class="content">
+        <section class="section">
+          <h2>🎯 מה סוכן ה-AI העתידי שלי יעשה?</h2>
+          <p>
+            הסוכן שלי יפעל כעוזר אסטרטגיה וקריאייטיב בתחום התקשורת השיווקית:
+            הוא ינתח קהלי יעד ומתחרים, יציע מסרים מרכזיים וניסוחי קופי מותאמים לכל ערוץ
+            (רשתות חברתיות, דפי נחיתה וניוזלטרים), ויעקוב אחר ביצועי קמפיינים כדי להמליץ על שיפורים מבוססי נתונים.
+          </p>
+        </section>
 
-    <footer class="footer">
-      <span>נבנה כחלק מתרגיל הכיתה · שיעור 9</span>
-      <span>HTML + CSS פנימי בלבד</span>
-    </footer>
+        <section class="section">
+          <h2>🧰 3 כלים שהסוכן יצטרך</h2>
+          <div class="tools">
+            <div class="tool">
+              <div class="tool-title">1. כלי מחקר טרנדים והאזנה לרשת (Social Listening)</div>
+              <div class="tool-desc">
+                איסוף שיח צרכנים, שאלות נפוצות ופעילות מתחרים בזמן אמת כדי לזהות הזדמנויות למסרים שיווקיים רלוונטיים.
+              </div>
+            </div>
+
+            <div class="tool">
+              <div class="tool-title">2. כלי ניהול תוכן ותזמון קמפיינים</div>
+              <div class="tool-desc">
+                בניית לוח תוכן חודשי, הכנת גרסאות A/B לכותרות ומודעות, והכנת טיוטות מוכנות לפרסום בערוצים השונים.
+              </div>
+            </div>
+
+            <div class="tool">
+              <div class="tool-title">3. כלי אנליטיקה ומדידת ביצועים</div>
+              <div class="tool-desc">
+                קריאת נתוני חשיפה, מעורבות, הקלקות והמרות (CTR / ROI) והפקת דוח תובנות קצר לשיפור הקמפיין הבא.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>🍽️ תפריט המסעדה — שואלים את השף בענן</h2>
+          <p>בחרו מנה ולחצו על הכפתור כדי לשלוח בקשת API לשף ב-Cloudflare Worker:</p>
+          <div class="menu-list">
+            <div class="dish-row">
+              <span class="dish-name">1. עוגת גזר</span>
+              <div class="dish-controls">
+                <button class="ask-btn" type="button" onclick="askChef(1, this)">יש בזה אגוזים?</button>
+                <span class="chef-answer" id="answer-1"></span>
+              </div>
+            </div>
+
+            <div class="dish-row">
+              <span class="dish-name">2. סלט ירקות</span>
+              <div class="dish-controls">
+                <button class="ask-btn" type="button" onclick="askChef(2, this)">יש בזה אגוזים?</button>
+                <span class="chef-answer" id="answer-2"></span>
+              </div>
+            </div>
+
+            <div class="dish-row">
+              <span class="dish-name">3. פסטה ברוטב פסטו</span>
+              <div class="dish-controls">
+                <button class="ask-btn" type="button" onclick="askChef(3, this)">יש בזה אגוזים?</button>
+                <span class="chef-answer" id="answer-3"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer>
+        נבנה עבור תרגיל הכיתה L09 · תקשורת שיווקית
+      </footer>
+    </article>
   </main>
+
+  <script>
+    const WORKER_URL = "https://chef-kitchen-shmuel.l09.workers.dev";
+
+    async function askChef(dishId, btn) {
+      const out = document.getElementById("answer-" + dishId);
+      btn.disabled = true;
+      out.className = "chef-answer visible loading";
+      out.textContent = "שואל את השף...";
+
+      try {
+        const res = await fetch(WORKER_URL + "/?dish=" + encodeURIComponent(dishId));
+        const data = await res.json();
+        if (!res.ok) {
+          out.className = "chef-answer visible has-nuts";
+          out.textContent = data.error || "שגיאה בקבלת תשובה מהשף.";
+        } else {
+          out.className = "chef-answer visible " + (data.nuts ? "has-nuts" : "no-nuts");
+          out.textContent = data.answer;
+        }
+      } catch (err) {
+        out.className = "chef-answer visible has-nuts";
+        out.textContent = "שגיאה בחיבור לשף: " + err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+  </script>
 </body>
 </html>
