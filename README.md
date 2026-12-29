@@ -90,11 +90,16 @@ curl.exe -i "https://chef-kitchen-shmuel.l09.workers.dev/?dish=99"
 ### 1. אתר כרטיס הסוכן בטלפון בגלישה סלולרית (`B1`)
 ![B1 - Site on mobile](screens/01-site-mobile.jpg)
 
-### 2. תשובת JSON מהשף ב-Worker (`B2`)
-![B2 - Worker JSON response](screens/02-worker-json.jpg)
+### 2. תשובות JSON מהשף ב-Worker (`B2`) — `?dish=1` ו-`?dish=2`
+**`https://chef-kitchen-shmuel.l09.workers.dev/?dish=1`**
+![B2 - Worker JSON dish 1](screens/02-worker-json.png)
+
+**`https://chef-kitchen-shmuel.l09.workers.dev/?dish=2`**
+![B2 - Worker JSON dish 2](screens/02b-worker-json-dish2.png)
 
 ### 3. חיבור Full-Stack — כפתורי "יש בזה אגוזים?" עובדים באתר הציבורי (`B3`)
-![B3 - Full-Stack working](screens/03-fullstack-working.jpg)
+**`https://agent-card-shmuel.l09.workers.dev`**
+![B3 - Full-Stack working](screens/03-fullstack-working.png)
 
 ### 4. דף המנהרה (`local/hello.html`) נפתח מהמחשב בטלפון (`B4` — פתוח)
 ![B4 - Tunnel open on mobile](screens/04-tunnel-open.jpg)
