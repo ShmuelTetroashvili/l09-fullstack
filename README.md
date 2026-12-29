@@ -9,26 +9,59 @@
 
 | רכיב | תפקיד | כתובת ציבורית חיה |
 |---|---|---|
-| **Frontend (Pages / Static Worker)** | כרטיס הסוכן + תפריט המסעדה (`site/index.html`) | https://agent-card-shmuel.l09.workers.dev |
+| **Frontend (Static Worker / Pages)** | כרטיס הסוכן + תפריט המסעדה (`site/index.html`) | https://agent-card-shmuel.l09.workers.dev |
 | **Backend (Worker · השף)** | API שמחזיר JSON לשאלת אגוזים (`worker/worker.js`) | https://chef-kitchen-shmuel.l09.workers.dev |
 
-דוגמאות לקריאה ישירה ל-Worker:
-- https://chef-kitchen-shmuel.l09.workers.dev/?dish=1 — עוגת גזר (`nuts: true`)
-- https://chef-kitchen-shmuel.l09.workers.dev/?dish=2 — סלט ירקות (`nuts: false`)
-- https://chef-kitchen-shmuel.l09.workers.dev/?dish=3 — פסטה ברוטב פסטו (`nuts: true`)
+דוגמאות לקריאה ישירה ל-Worker (כולל בדיקת שגיאה):
+- https://chef-kitchen-shmuel.l09.workers.dev/?dish=1 — עוגת גזר (`200 OK`, `nuts: true`)
+- https://chef-kitchen-shmuel.l09.workers.dev/?dish=2 — סלט ירקות (`200 OK`, `nuts: false`)
+- https://chef-kitchen-shmuel.l09.workers.dev/?dish=3 — פסטה ברוטב פסטו (`200 OK`, `nuts: true`)
+- https://chef-kitchen-shmuel.l09.workers.dev/?dish=99 — מנה לא מוכרת (`404 Not Found` + הודעת שגיאה בעברית)
 
 תרשים מסלול הבקשה והתשובה (`טלפון ← Pages ← Worker ← חזרה`) נמצא בקובץ [diagram.md](diagram.md).
 
 ---
 
-## Tunnel (מנהרה מהמחשב המקומי)
+## Tunnel (מנהרה מהמחשב המקומי · B4)
 
-- **קובץ שהוגש מקומית:** `local/hello.html` (על שרת מקומי `py -m http.server 8080 --bind 127.0.0.1`)
-- **כתובת המנהרה שהתקבלה:** `https://sas-mailing-chair-speaker.trycloudflare.com/hello.html`
-- **מועד הביצוע:** `2026-12-22`
-  - פתיחת המנהרה (`cloudflared.exe tunnel --url http://127.0.0.1:8080`): **`19:00`** (`17:00 UTC`)
-  - אימות פתיחה בטלפון בגלישה סלולרית (4G+): **`19:12:43`**
-  - סגירת המנהרה ואימות היעלמות הדף (`Error 1033`): **`19:15`** (`17:15:06 UTC`, Ray ID `a6e0c446ccbed0ed`)
+- **קובץ שהוגש מקומית:** `local/hello.html` (הקובץ היחיד בתיקייה `local/`, דרך `py -m http.server 8080 --bind 127.0.0.1`)
+- **הפעלה 1 — כתובת המנהרה שהתקבלה:** `https://sas-mailing-chair-speaker.trycloudflare.com/hello.html`
+- **מועד הביצוע (הפעלה 1):** `2026-12-22`
+  - פתיחת המנהרה (`.\cloudflared.exe tunnel --url http://127.0.0.1:8080`): **`19:00`** (`17:00 UTC`)
+  - אימות פתיחה בטלפון בגלישה סלולרית (`4G+`): **`19:12:43`**
+  - סגירת המנהרה (`Ctrl+C`) ואימות היעלמות הדף (`Error 1033`): **`19:15`** (`17:15:06 UTC`, Ray ID `a6e0c446ccbed0ed`)
+- **ניסוי הפעלה מחדש (אימות קבלת כתובת חדשה):** `2026-12-30 00:21` (`2026-12-29 22:21 UTC`)
+  - בהרצה מחדש של `.\cloudflared.exe tunnel --url http://127.0.0.1:8080` התקבלה **כתובת אקראית חדשה לגמרי**: `https://avenue-bath-realm-wage.trycloudflare.com` (שונה מ-`sas-mailing-chair-speaker.trycloudflare.com`), מה שמוכיח ש-Quick Tunnel הוא זמני לחלוטין ואינו שומר כתובת קבועה לאחר סגירה.
+
+---
+
+## הוראות הרצה, בדיקה ופריסה (How to Run & Deploy)
+
+### 1. הרצה מקומית (Windows PowerShell 7)
+```powershell
+# טרמינל 1 — הפעלת שרת מקומי עבור local/hello.html בלבד
+cd local
+py -m http.server 8080 --bind 127.0.0.1
+
+# טרמינל 2 — פתיחת Quick Tunnel מתיקיית השורש
+.\cloudflared.exe tunnel --url http://127.0.0.1:8080
+```
+
+### 2. פריסה לענן Cloudflare (בונוס Wrangler CLI)
+```powershell
+# פריסת ה-Frontend (site/)
+npx.cmd -y wrangler deploy --assets site --name agent-card-shmuel
+
+# פריסת ה-Backend (worker/worker.js)
+npx.cmd -y wrangler deploy worker/worker.js --name chef-kitchen-shmuel
+```
+
+### 3. אימות ה-API וכותרות CORS
+```powershell
+curl.exe -i "https://chef-kitchen-shmuel.l09.workers.dev/?dish=1"
+curl.exe -i "https://chef-kitchen-shmuel.l09.workers.dev/?dish=2"
+curl.exe -i "https://chef-kitchen-shmuel.l09.workers.dev/?dish=99"
+```
 
 ---
 
@@ -39,7 +72,7 @@
    **הפתרון:** הפעלת `npx.cmd -y wrangler ...` במקום `npx`.
 2. **הפקודה `python` הפנתה ל-Microsoft Store:**  
    בבדיקת המוכנות `python` לא נמצא, אך Python 3.14.5 היה מותקן תחת `py`.  
-   **הפתרון:** הפעלת השרת המקומי ב-`B4` עם `py -m http.server 8080 --bind 127.0.0.1` וחיבור המנהרה אל `http://127.0.0.1:8080` (כדי למנוע ניסיון חיבור ל-IPv6 `[::1]`).
+   **הפתרון:** הפעלת השרת המקומי ב-`B4` עם `py -m http.server 8080 --bind 127.0.0.1` וחיבור המנהרה אל `http://127.0.0.1:8080` (כדי למנוע ניסיון חיבור ל-IPv6 `[::1]` שגורם ל-`actively refused`).
 3. **עיכוב הפצת DNS ותעודת TLS ב-Cloudflare (`NXDOMAIN` / `SSL handshake`):**  
    מיד לאחר רישום תת-הדומיין החדש `l09.workers.dev` הופיעה שגיאת TLS למשך כ-2 דקות עד להנפקת התעודה, ומיד לאחר פתיחת ה-Quick Tunnel הופיעה שגיאת `NXDOMAIN` למשך מספר דקות.  
    **הפתרון:** אימות דרך `1.1.1.1` / `8.8.8.8`, הימנעות מהפעלה מחדש בלולאה, והמתנה להשלמת הפצת ה-DNS עד שהכתובת נפתחה בהצלחה בטלפון.
@@ -48,7 +81,7 @@
 
 ## מה לעולם לא אחשוף דרך מנהרה או אינטרנט — ולמה
 
-לעולם לא אחשוף דרך מנהרה או כתובת ציבורית את תיקיית הבית שלי, קובצי `.env`, מפתחות API או מסמכים אישיים — משום שברגע שנפתחת כתובת ציבורית ברשת, כל מי שיש לו את הקישור (או סורק אוטומטי) יכול לקרוא או לנצל מידע רגיש ללא הרשאה וללא שומר סף.
+לעולם לא אחשוף דרך מנהרה או כתובת ציבורית גישה לתיבת הדואר (Gmail), ליומן (Calendar), לטרמינל, לתיקיית הבית ולקבצים אישיים, לקובצי `.env` או למפתחות API — ובפרט לא שרת MCP ללא טוקן ושומרי סף — משום שברגע שנפתחת כתובת ציבורית ברשת, כל מי שמחזיק בקישור (כולל סוכן AI אוטומטי שרץ עם `--dangerously-skip-permissions` ללא אישור אנושי) יכול לקרוא מידע רגיש או לבצע פעולות הרסניות ישירות על המחשב שלי.
 
 ---
 
@@ -71,5 +104,5 @@
 
 ---
 
-## תיעוד שימוש בסוכני AI
-פירוט מלא של חלוקת העבודה מול סוכן ה-AI נמצא בקובץ [ai-usage.md](ai-usage.md).
+## תיעוד שימוש בסוכני AI ופרומפטים
+פירוט מלא של חלוקת העבודה, רצף הפרומפטים וההכוונה מול סוכן ה-AI נמצא בקובץ [ai-usage.md](ai-usage.md).
