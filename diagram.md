@@ -4,9 +4,9 @@
 
 ```mermaid
 sequenceDiagram
-    actor Phone as "טלפון (דפדפן הלקוח)"
-    participant Pages as "Cloudflare Pages / Static Worker<br/>(agent-card-shmuel.l09.workers.dev)"
-    participant Worker as "Cloudflare Worker · השף<br/>(chef-kitchen-shmuel.l09.workers.dev)"
+    actor Phone as טלפון (דפדפן הלקוח)
+    participant Pages as Cloudflare Static Worker<br/>agent-card-shmuel.l09.workers.dev
+    participant Worker as Cloudflare Worker · השף<br/>chef-kitchen-shmuel.l09.workers.dev
 
     Phone->>Pages: GET / (פתיחת האתר)
     Pages-->>Phone: 200 OK · site/index.html (כרטיס הסוכן + תפריט)
